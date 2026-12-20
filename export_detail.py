@@ -43,10 +43,14 @@ def export_detail(root, out, records):
     shutil.copyfile(source/"i18n.mjs",dest/"i18n.mjs")
     js=(source/"app.js").read_text(encoding="utf-8-sig")
     helpers=("const esc =","const colors=","const row=","function attrs(","function names(",
-             "function magic(","function range(","function entry(","function status(","function pk(")
+             "function magic(","function range(","function entry(","function pk(")
     lines=[next(line for line in js.splitlines() if line.startswith(prefix)) for prefix in helpers]
     template=js[js.index("function monsterDetail("):js.index("function mapPreview(")]
-    code="export function createRenderer({t,name,catalogs,maps,lang,admission,level}){\n"
+    # The viewer has no player level input. Keep the map's entry range only.
+    template=template.replace("<br>${status(r)}","")
+    if "status(" in template:
+        raise ValueError("Unexpected player-level markup in monster detail template")
+    code="export function createRenderer({t,name,catalogs,maps,lang}){\n"
     code+="\n".join(lines)+"\n"+template+"\nreturn monsterDetail\n}\n"
     (dest/"template.js").write_text(code,encoding="utf8")
     shutil.copyfile(source/"model.mjs",dest/"model.mjs")
