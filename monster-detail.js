@@ -1,12 +1,12 @@
 import {base} from './navigation.js'
 import {lang,t as ui} from './language.js'
 import {messages} from './monsters/i18n.mjs'
-import {localizedName,admission} from './monsters/model.mjs'
+import {localizedName} from './monsters/model.mjs'
 import {createRenderer} from './monsters/template.js'
 
 const labels={
-  en:{aliases:'Aliases',attack:'Attack',weakness:'Weakness',magic:'Magic',drops:'Drops',habitats:'Habitats',places:' maps',habitatLevel:'Habitat level',entry:'Entry level',unset:'Level not set',above:'+',unused:'None',used:'Yes',unknown:'Unknown',unrecorded:'Not recorded',notes:'Notes',boarding:'Boarding'},
-  'zh-TW':{aliases:'別名',attack:'攻擊屬性',weakness:'弱點',magic:'使用魔法',drops:'掉落物品',habitats:'出現地區',places:'處',habitatLevel:'棲息地等級',entry:'入場等級',unset:'尚未輸入等級',above:'以上',unused:'不使用',used:'使用',unknown:'未確認',unrecorded:'未記錄',notes:'備註',boarding:'登船條件'}
+  en:{aliases:'Aliases',attack:'Attack',weakness:'Weakness',magic:'Magic',drops:'Drops',habitats:'Habitats',places:' maps',habitatLevel:'Habitat level',entry:'Entry level',above:'+',unused:'None',used:'Yes',unknown:'Unknown',unrecorded:'Not recorded',notes:'Notes',boarding:'Boarding'},
+  'zh-TW':{aliases:'別名',attack:'攻擊屬性',weakness:'弱點',magic:'使用魔法',drops:'掉落物品',habitats:'出現地區',places:'處',habitatLevel:'棲息地等級',entry:'入場等級',above:'以上',unused:'不使用',used:'使用',unknown:'未確認',unrecorded:'未記錄',notes:'備註',boarding:'登船條件'}
 }
 const t=key=>(messages[lang]||labels[lang])[key]
 export async function createDetail(openMap){
@@ -16,7 +16,7 @@ export async function createDetail(openMap){
   for(const m of Object.values(data.monsters))m.image=base+m.image.slice(1)
   const index=rows=>new Map(rows.map(row=>[row.id,row]))
   const catalogs=Object.fromEntries(Object.entries(data.catalogs).map(([key,rows])=>[key,index(rows)]))
-  const render=createRenderer({t,lang,catalogs,maps:index(data.maps),name:m=>localizedName(m,lang),admission,level:()=>null})
+  const render=createRenderer({t,lang,catalogs,maps:index(data.maps),name:m=>localizedName(m,lang)})
   const host=document.createElement('div')
   host.id='monsterDetails'
   const root=host.attachShadow({mode:'open'})
