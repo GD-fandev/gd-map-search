@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+body{margin:0;display:flex;background:#10181e;color:#edf1f4;font:14px "Malgun Gothic",sans-serif;height:100dvh;overflow:hidden}
+main{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid #ffc866;outline-offset:-2px}
+#stage{flex:1;overflow:hidden;position:relative;touch-action:none;cursor:grab;user-select:none;min-height:0}
+#stage:active{cursor:grabbing}
+#plane{position:absolute;left:50%;top:50%}
+#art{width:100%;height:100%;pointer-events:none}
+.pin,#player{position:absolute;transform:translate(-50%,-50%);width:11px;height:11px;border:2px solid #fff4cc;border-radius:100%;background:#ffa624;box-shadow:0 0 0 3px #493216b8}
+.pin b{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:clamp(10px,1vw,13px);background:#10191ff5;border:1px solid #a78752;border-radius:5px;color:#ffdb91;white-space:nowrap;padding:4px 7px;box-shadow:0 2px 5px #0006}
+button.pin:hover,button.pin:focus-visible{z-index:5}
+button.pin:hover b,button.pin:focus-visible b{background:#ffda8a;color:#19222b}
+.shop,#player{background:#2af5ca;border-color:white;box-shadow:0 0 0 4px #0abfa966}
+.shop b{color:#85fadd;border-color:#41af99}
+#player{z-index:6;background:#ff415b;width:14px;height:14px;box-shadow:0 0 0 5px #ff415b61}
+#error:not(:empty){position:absolute;top:25%;align-self:center;background:#421d20;padding:14px}
+@media(max-width:600px){.pin b{font-size:10px;padding:2px 4px;bottom:10px}.pin{width:8px;height:8px}}
+.pin b{top:50%;bottom:auto}.pin:hover b,.pin:focus-visible b{visibility:visible!important}
+.pin b{background:#2a2118;color:#ffe09a;border-color:#d8b15a;border-radius:0}.shop b{color:#85fadd}
+
+
+.gate.labelOnly{background:none;border:0;box-shadow:none;pointer-events:none}
+.gate.labelOnly b{pointer-events:auto}
+.shop{width:11px;height:11px;box-shadow:0 0 0 2px #06332d;border:1px solid #effffb;z-index:1}
+.shop:not(.selected) b{visibility:hidden;transform:translate(-50%,-150%);pointer-events:none}
+.shop.selected,.shop.near,.shop:focus-visible{background:#ff6268;border-color:#fff1ef;box-shadow:0 0 0 3px #361619,0 0 0 6px #ff7274;z-index:4}
+#stage .shop:is(.selected,.near,:focus-visible) b{background:#411d21;color:#ffd2cd;border-color:#ff8380}
+.shop.near,.shop:focus-visible{z-index:7}
+
+
+#stage.nearShop{cursor:pointer}
+.shop.near b{visibility:visible!important}
+.shop b{pointer-events:none}
+
+.gate.arrival{z-index:3}
+.gate.arrival:not(.labelOnly){background:#ffeb68;border-color:#fffbd5;box-shadow:0 0 0 3px #302004,0 0 0 6px #ffdb49,0 0 18px 9px #ffc82d88}
+#stage .arrival b{background:#ffe082;color:#261c0d;border-color:#fff7c4}
+
+.pin.hoverLabel b{pointer-events:none}
+.pin.hoverLabel:not(:hover):not(:focus-visible) b{visibility:hidden!important}
+.pin.hoverLabel:hover,.pin.hoverLabel:focus-visible{z-index:8}
+
+.dungeonGate:not(.arrival):not(.labelOnly){background:#b393ee;border-color:#f1e5ff;box-shadow:0 0 0 3px #372448dc}
+.dungeonGate:not(.arrival) b{background:#30243e;color:#e6d6ff;border-color:#b393ee}
+button.dungeonGate:not(.arrival):is(:hover,:focus-visible) b{background:#dac2ff;color:#291936}
+
+.gate.dungeonArrival:not(.labelOnly){background:#e2cdff;border-color:white;box-shadow:0 0 0 3px #34204e,0 0 0 6px #c29aff,0 0 18px 9px #b283ff88}
+#stage .dungeonArrival b{background:#dfc7ff;color:#291936;border-color:#faf4ff}
+
+
+.pinLevel{
+  position:absolute;left:50%;top:calc(50% + 10px);transform:translateX(-50%);
+  white-space:nowrap;color:#fff;font:700 clamp(11px,1vw,13px) "Malgun Gothic",sans-serif;
+  -webkit-text-stroke:2.5px #000;paint-order:stroke fill;text-shadow:0 1px 2px #000;
+  pointer-events:auto
+}
+.arrival .pinLevel{top:calc(50% + 14px)}
+.pin.hoverLabel.labelOnly b{display:none}

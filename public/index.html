@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+if(/^\/(map|embed)(\/|$)/.test(location.pathname)){
+  const root=document.createElement('base')
+  root.href='/'
+  document.head.append(root)
+}
+</script>
+<link rel="icon" href="./map.jpg">
+<title>가디우스 맵 뷰어</title>
+<script>
+const css=document.createElement('link')
+css.rel='stylesheet'
+css.href='./viewer.css'
+document.head.append(css)
+</script>
+<body>
+<main>
+<section id="stage" aria-label="지도" tabindex="0">
+<div id="plane"><img id="art" draggable="false" alt=""><div id="pins"></div><i id="player" hidden></i></div>
+</section>
+<output id="error"></output>
+</main>
+<script type="module">import './viewer.js'</script>
+</body></html>
