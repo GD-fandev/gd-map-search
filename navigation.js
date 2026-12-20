@@ -28,13 +28,13 @@ export function navigateMap(id,arrival){
   }else if(history.state?.panel)commit()
   else history.pushState({arrival},'',mapURL(id))
 }
-export function syncOverlay(){
+export function syncOverlay(sameMap=true){
   if(pendingMap){
     pendingMap()
     pendingMap=null
     return true
   }
-  if(!document.body.classList.contains('phone'))return false
+  if(!sameMap||!document.body.classList.contains('phone'))return false
   const {panel='',monster=null}=history.state||{}
   document.dispatchEvent(new CustomEvent('overlaychange',{detail:{panel,monster}}))
   return true

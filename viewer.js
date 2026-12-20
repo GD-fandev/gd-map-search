@@ -298,7 +298,7 @@ try {
     if(!route() && lastMap) history.replaceState(history.state,'',mapURL(lastMap))
     window.onpopstate = ()=>{
       const id=route()||'1_militard'
-      if(current?.id===id && syncOverlay())return
+      if(syncOverlay(current?.id===id))return
       openMap(id,false,history.state?.arrival)
       if(history.state?.panel)syncOverlay()
     }
