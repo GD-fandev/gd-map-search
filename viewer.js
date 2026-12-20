@@ -275,7 +275,7 @@ function openMap(id,push=true,point=null){
     current = m
     art.alt = m.name
     art.src = base+m.image
-    document.title = m.name+m.entrySuffix+' · '+t('가디우스 맵 뷰어')
+    if(embed)document.title = m.name+m.entrySuffix+' · '+t('가디우스 맵 뷰어')
     magnify(0)
   }
   draw()
